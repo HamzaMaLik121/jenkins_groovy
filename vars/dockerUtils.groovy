@@ -1,0 +1,13 @@
+def pushImage(imageName, credId) {
+    withCredentials([usernamePassword(
+        credentialsId: credId,
+        usernameVariable: 'DOCKER_USER',
+        passwordVariable: 'DOCKER_PASS'
+    )]) {
+        sh '''
+            echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin
+            docker tag ''' + imageName + ''':latest $DOCKER_USER/''' + imageName + ''':latest
+            docker push $DOCKER_USER/''' + imageName + ''':latest
+        '''
+    }
+}
